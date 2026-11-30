@@ -14,7 +14,7 @@ class Settings(BaseSettings):
     app_name: str = "NEXUS"
     frontend_url: str = "http://localhost:3000"
     backend_url: str = "http://localhost:8000"
-    cors_origins: str = "http://localhost:3000"
+    cors_origins: str = "http://localhost:3000,https://ianexus.vercel.app"
 
     # Default to SQLite for local demo when Docker/Postgres is unavailable.
     database_url: str = "sqlite+aiosqlite:///./nexus.db"
