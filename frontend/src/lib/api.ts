@@ -1,6 +1,14 @@
+import { mockApi, mockReportBlob } from "./mock";
+
 const API_BASE =
   process.env.NEXT_PUBLIC_API_URL?.replace(/\/$/, "") ||
   "http://localhost:8000/api/v1";
+
+const DEMO_MODE =
+  process.env.NEXT_PUBLIC_DEMO_MODE === "true" ||
+  (typeof window !== "undefined" &&
+    !["localhost", "127.0.0.1"].includes(window.location.hostname) &&
+    API_BASE.includes("localhost"));
 
 export type User = {
   id: string;
@@ -235,6 +243,15 @@ export async function apiFetch<T>(
   options: RequestInit = {},
   auth = true,
 ): Promise<T> {
+  if (DEMO_MODE) {
+    try {
+      return await mockApi<T>(path, options);
+    } catch (e: any) {
+      if (e && typeof e.status === "number") throw new ApiError(e.status, e.detail || e.message || "Request failed");
+      throw e;
+    }
+  }
+
   const headers = new Headers(options.headers || {});
   if (!headers.has("Content-Type") && options.body) {
     headers.set("Content-Type", "application/json");
@@ -396,12 +413,17 @@ export async function listAgents() {
 }
 
 async function downloadReportFile(researchId: string, ext: "pdf" | "pptx" | "xlsx") {
-  const token = getToken("access_token");
-  const res = await fetch(`${API_BASE}/research/${researchId}/report/${ext}`, {
-    headers: token ? { Authorization: `Bearer ${token}` } : {},
-  });
-  if (!res.ok) throw await parseError(res);
-  const blob = await res.blob();
+  let blob: Blob;
+  if (DEMO_MODE) {
+    blob = mockReportBlob(ext);
+  } else {
+    const token = getToken("access_token");
+    const res = await fetch(`${API_BASE}/research/${researchId}/report/${ext}`, {
+      headers: token ? { Authorization: `Bearer ${token}` } : {},
+    });
+    if (!res.ok) throw await parseError(res);
+    blob = await res.blob();
+  }
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;
