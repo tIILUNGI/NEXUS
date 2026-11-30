@@ -13,18 +13,25 @@ class Base(DeclarativeBase):
 
 settings = get_settings()
 
+db_url = settings.database_url
+# Normalize common hosted Postgres URLs for SQLAlchemy async engine.
+if db_url.startswith("postgres://"):
+    db_url = db_url.replace("postgres://", "postgresql+asyncpg://", 1)
+elif db_url.startswith("postgresql://") and "+asyncpg" not in db_url:
+    db_url = db_url.replace("postgresql://", "postgresql+asyncpg://", 1)
+
 connect_args = {}
-if settings.database_url.startswith("sqlite"):
+if db_url.startswith("sqlite"):
     connect_args = {"check_same_thread": False}
     # Ensure relative sqlite path resolves under backend/
-    db_path = settings.database_url.replace("sqlite+aiosqlite:///", "")
+    db_path = db_url.replace("sqlite+aiosqlite:///", "")
     if db_path.startswith("./"):
         absolute = Path(__file__).resolve().parents[2] / db_path.replace("./", "")
         settings_url = f"sqlite+aiosqlite:///{absolute.as_posix()}"
     else:
-        settings_url = settings.database_url
+        settings_url = db_url
 else:
-    settings_url = settings.database_url
+    settings_url = db_url
 
 engine = create_async_engine(
     settings_url,
