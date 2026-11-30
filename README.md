@@ -175,7 +175,8 @@ Base path: `/api/v1`
 
 ### Demo Assets
 
-- **Solution Deck:** [`docs/NEXUS_Solution_Deck.pdf`](docs/NEXUS_Solution_Deck.pdf)
+- **Solution Deck (NEXUS):** [`docs/NEXUS_Solution_Deck.pdf`](docs/NEXUS_Solution_Deck.pdf)
+- **BUILD 2036 Submission Deck (filled template, PDF):** [`docs/Build_2036_NEXUS_Prototype_Submission_Deck.pdf`](docs/Build_2036_NEXUS_Prototype_Submission_Deck.pdf)
 - **Demo Video:** [`docs/NEXUS_Demo_Video.mp4`](docs/NEXUS_Demo_Video.mp4)
 
 ### Validation Snapshot
@@ -336,7 +337,8 @@ App: `http://localhost:3000`
 
 ### Assets de Demo
 
-- **Solution Deck:** [`docs/NEXUS_Solution_Deck.pdf`](docs/NEXUS_Solution_Deck.pdf)
+- **Solution Deck (NEXUS):** [`docs/NEXUS_Solution_Deck.pdf`](docs/NEXUS_Solution_Deck.pdf)
+- **BUILD 2036 Submission Deck (filled template, PDF):** [`docs/Build_2036_NEXUS_Prototype_Submission_Deck.pdf`](docs/Build_2036_NEXUS_Prototype_Submission_Deck.pdf)
 - **VÃ­deo de Demo:** [`docs/NEXUS_Demo_Video.mp4`](docs/NEXUS_Demo_Video.mp4)
 
 ### Desenvolvedor
