@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="n" x1="28" y1="20" x2="100" y2="110" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0047FF"/>
+      <stop offset="0.55" stop-color="#1E90FF"/>
+      <stop offset="1" stop-color="#00D4FF"/>
+    </linearGradient>
+    <linearGradient id="ring" x1="20" y1="30" x2="110" y2="100" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#00D4FF" stop-opacity="0.15"/>
+      <stop offset="0.5" stop-color="#00D4FF"/>
+      <stop offset="1" stop-color="#0047FF" stop-opacity="0.35"/>
+    </linearGradient>
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="2.2" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <ellipse cx="64" cy="64" rx="46" ry="18" transform="rotate(-28 64 64)" stroke="url(#ring)" stroke-width="3" fill="none" filter="url(#glow)"/>
+  <path d="M38 96V34h16l28 42V34h16v62H82L54 54v42H38z" fill="url(#n)"/>
+  <circle cx="98" cy="42" r="5" fill="#00D4FF" filter="url(#glow)"/>
+  <circle cx="98" cy="42" r="10" fill="#00D4FF" opacity="0.22"/>
+</svg>
